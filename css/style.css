@@ -1,0 +1,295 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f1f4f9;
+  color: #333;
+  padding: 30px;
+}
+
+h1 {
+  color: #243b55;
+  margin-bottom: 25px;
+}
+
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 350px;
+  margin-top: 5px;
+}
+
+input[type="submit"] {
+  background-color: #243b55;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #365779;
+}
+
+a {
+  color: #2463a6;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border: 1px solid #ccc;
+}
+
+th {
+  background-color: #243b55;
+  color: white;
+  padding: 9px 6px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+td {
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+tr:nth-child(even) {
+  background-color: #f1f4f9;
+}
+
+tr:hover {
+  background-color: #e2eaf3;
+}
+
+td a {
+  margin: 0 5px;
+}
+
+td a:first-child {
+  color: #2463a6;
+}
+
+td a:last-child {
+  color: #d93636;
+}
+
+h2 {
+  color: #243b55;
+  margin-bottom: 20px;
+}
+
+body > a {
+  display: inline-block;
+  background-color: #243b55;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  min-width: 200px;
+  text-align: center;
+}
+
+body > a:hover {
+  background-color: #365779;
+  text-decoration: none;
+}
+.menu {
+  display: inline-block;
+  background-color: #243b55;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  min-width: 150px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.menu:hover {
+  background-color: #365779;
+  color: white;
+}
+
+.acao {
+  display: inline;
+  background: none;
+  color: #2463a6;
+  padding: 0;
+  margin: 0 4px;
+  border-radius: 0;
+  min-width: auto;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.acao:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.acao.excluir {
+  color: #d93636;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border: 1px solid #ccc;
+}
+
+th {
+  background-color: #243b55;
+  color: white;
+  padding: 14px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+tr:nth-child(even) {
+  background-color: #f1f4f9;
+}
+
+tr:hover {
+  background-color: #e2eaf3;
+}
+.acao {
+  display: inline;
+  background: none;
+  color: #2463a6;
+  padding: 0;
+  margin: 0 4px;
+  border-radius: 0;
+  min-width: auto;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.acao:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.acao.excluir {
+  color: #d93636;
+}
+/* Ajustes da tabela de usuários */
+table {
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 7px 5px;
+  white-space: nowrap;
+}
+
+td form {
+  display: inline-block;
+  padding: 0;
+  margin: 0 2px;
+  box-shadow: none;
+  background: none;
+}
+
+td input[type="submit"] {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+/* Ajustes exclusivos da tabela de usuários */
+.tabela-usuarios {
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+.tabela-usuarios th,
+.tabela-usuarios td {
+  padding: 8px 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tabela-usuarios td form {
+  display: inline-block;
+  background: none;
+  padding: 0;
+  margin: 2px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.tabela-usuarios td input[type="submit"] {
+  padding: 7px 12px;
+  font-size: 12px;
+  min-width: auto;
+}
+/* Usuários no mesmo padrão de Funcionários */
+
+.tabela-usuarios {
+  width: 100%;
+  table-layout: auto;
+  font-size: 16px;
+}
+
+.tabela-usuarios th {
+  padding: 14px;
+}
+
+.tabela-usuarios td {
+  padding: 8px;
+}
+
+.tabela-usuarios .form-acao {
+  display: inline;
+  background: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.tabela-usuarios .form-acao input[type="submit"] {
+  padding: 7px 12px;
+  margin: 2px;
+  font-size: 14px;
+  border-radius: 5px;
+}
