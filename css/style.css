@@ -293,3 +293,25 @@ td input[type="submit"] {
   font-size: 14px;
   border-radius: 5px;
 }
+/* Menu principal */
+body.menu-body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #7393b3;
+}
+
+.menu-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 0 20px;
+  overflow: hidden;
+}
+
+.menu-container .menu {
+  display: block;
+  flex: 0 0 215px;
+  text-align: center;
+}
