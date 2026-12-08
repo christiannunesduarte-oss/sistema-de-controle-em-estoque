@@ -1,15 +1,26 @@
+
+<?php
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
+
+if (!verificarPermissao("transportadora", "cadastrar")) {
+    die("Acesso negado! Você não pode cadastrar transportadoras.");
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <title>Cadastrar Transportadora</title>
-<link rel="stylesheet" href="../css/style.css"></head>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
 
 <body>
 
     <h1>Cadastrar Transportadora</h1>
 
     <form action="index_transportadora.php" method="POST">
+
         <input type="hidden" name="acao" value="inserir">
 
         <label>Nome:</label><br>
@@ -40,7 +51,9 @@
 
     </form>
 
-    <a href="../index_transportadora.php">Voltar</a>
+    <br>
+
+    <a href="index_transportadora.php">Voltar</a>
 
 </body>
 </html>

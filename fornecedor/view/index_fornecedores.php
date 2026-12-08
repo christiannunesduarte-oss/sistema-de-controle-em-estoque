@@ -1,7 +1,12 @@
 
+<?php
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Fornecedores</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -14,7 +19,7 @@
 
         <input type="text" name="busca"
         placeholder="Pesquisar por ID ou nome"
-        value="<?php if (isset($_GET['busca'])) echo $_GET['busca']; ?>">
+        value="<?php if (isset($_GET['busca'])) echo htmlspecialchars($_GET['busca']); ?>">
 
         <input type="submit" value="Pesquisar">
 
@@ -24,7 +29,9 @@
 
     <br>
 
-    <a href="view/formCad_fornecedores.html">Cadastrar Fornecedor</a>
+    <?php if (verificarPermissao("fornecedor", "cadastrar")) { ?>
+        <a href="view/formCad_fornecedores.php">Cadastrar Fornecedor</a>
+    <?php } ?>
 
     <br><br>
 
@@ -46,21 +53,24 @@
             <?php foreach ($grupo as $fornecedor) { ?>
 
                 <tr>
-
                     <td><?php echo $fornecedor['idFornecedor']; ?></td>
-                    <td><?php echo $fornecedor['nome']; ?></td>
-                    <td><?php echo $fornecedor['email']; ?></td>
-                    <td><?php echo $fornecedor['Telefone']; ?></td>
-                    <td><?php echo $fornecedor['CNPJ']; ?></td>
-                    <td><?php echo $fornecedor['IE']; ?></td>
-                    <td><?php echo $fornecedor['URL']; ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['nome']); ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['email']); ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['Telefone']); ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['CNPJ']); ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['IE']); ?></td>
+                    <td><?php echo htmlspecialchars($fornecedor['URL']); ?></td>
 
                     <td>
-                        <a href="index_fornecedores.php?editar=<?php echo $fornecedor['idFornecedor']; ?>">Editar</a>
-                        |
-                        <a href="index_fornecedores.php?excluir=<?php echo $fornecedor['idFornecedor']; ?>">Excluir</a>
-                    </td>
+                        <?php if (verificarPermissao("fornecedor", "editar")) { ?>
+                            <a href="index_fornecedores.php?editar=<?php echo $fornecedor['idFornecedor']; ?>">Editar</a>
+                        <?php } ?>
 
+                        <?php if (verificarPermissao("fornecedor", "excluir")) { ?>
+                            <a href="index_fornecedores.php?excluir=<?php echo $fornecedor['idFornecedor']; ?>"
+                               onclick="return confirm('Deseja excluir este fornecedor?')">Excluir</a>
+                        <?php } ?>
+                    </td>
                 </tr>
 
             <?php } ?>

@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Usuários</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -9,15 +10,19 @@
 
     <h1>Usuários cadastrados</h1>
 
-    <a href="view/formulario_usuario.php">Cadastrar novo usuário</a>
+    <a href="index_usuario.php?cadastrar=1">Cadastrar novo usuário</a>
 
     <br><br>
 
-    <form method="POST" action="index_usuario.php">
+    <form method="GET" action="index_usuario.php">
 
-        <input type="text" name="pesquisa" placeholder="Pesquisar usuário">
+        <input type="text" name="busca"
+        placeholder="Pesquisar por nome, CPF ou matrícula"
+        value="<?php echo isset($_GET['busca']) ? htmlspecialchars($_GET['busca']) : ''; ?>">
 
-        <input type="submit" name="pesquisar" value="Pesquisar">
+        <input type="submit" value="Pesquisar">
+
+        <a href="index_usuario.php">Limpar pesquisa</a>
 
     </form>
 
@@ -33,7 +38,7 @@
             <th>E-mail</th>
             <th>Celular</th>
             <th>Login</th>
-            <th>Senha</th>
+            <th>Perfil</th>
             <th>Ações</th>
         </tr>
 
@@ -41,26 +46,30 @@
 
         <tr>
             <td><?php echo $usuario["idusuario"]; ?></td>
-            <td><?php echo $usuario["nome"]; ?></td>
-            <td><?php echo $usuario["CPF"]; ?></td>
-            <td><?php echo $usuario["matricula"]; ?></td>
-            <td><?php echo $usuario["email"]; ?></td>
-            <td><?php echo $usuario["celular"]; ?></td>
-            <td><?php echo $usuario["login"]; ?></td>
-            <td><?php echo $usuario["senha"]; ?></td>
+            <td><?php echo htmlspecialchars($usuario["nome"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["CPF"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["matricula"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["email"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["celular"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["login"]); ?></td>
+            <td><?php echo htmlspecialchars($usuario["nomePerfil"]); ?></td>
 
             <td>
 
-                <form method="POST" action="index_usuario.php" class="form-acao">
-                    <input type="hidden" name="acao" value="editar">
-                    <input type="hidden" name="id" value="<?php echo $usuario["idusuario"]; ?>">
-                    <input type="submit" value="Editar">
-                </form>
+                <a href="index_usuario.php?editar=<?php echo $usuario['idusuario']; ?>">
+                    Editar
+                </a>
 
-                <form method="POST" action="index_usuario.php" class="form-acao">
+                <form method="POST" action="index_usuario.php" class="form-acao"
+                onsubmit="return confirm('Deseja excluir este usuário?')">
+
                     <input type="hidden" name="acao" value="excluir">
-                    <input type="hidden" name="id" value="<?php echo $usuario["idusuario"]; ?>">
+
+                    <input type="hidden" name="id"
+                    value="<?php echo $usuario["idusuario"]; ?>">
+
                     <input type="submit" value="Excluir">
+
                 </form>
 
             </td>

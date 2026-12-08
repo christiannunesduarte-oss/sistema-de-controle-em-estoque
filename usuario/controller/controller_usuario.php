@@ -2,12 +2,10 @@
 <?php
 
 // CONTROLLER - USUÁRIO
-// Responsável por controlar as solicitações.
 
-// CHAMA O MODEL
-require_once(__DIR__ . "/../model/model_usuario.php");
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
 
-// VERIFICA QUAL AÇÃO FOI SOLICITADA
+// VERIFICA A AÇÃO SOLICITADA
 if (isset($_POST["acao"])) {
 
     $acao = $_POST["acao"];
@@ -40,35 +38,6 @@ if (isset($_POST["acao"])) {
         header("Location: index_usuario.php");
         exit;
     }
-
-    // EDITAR USUÁRIO
-    if ($acao == "editar") {
-
-        $id = $_POST["id"];
-
-        $usuario = selectIdUsuario($id);
-
-        if ($usuario == null) {
-            die("Usuário não encontrado.");
-        }
-
-        require_once(__DIR__ . "/../view/editar_usuario.php");
-        exit;
-    }
-}
-
-// VERIFICA SE FOI REALIZADA UMA PESQUISA
-if (isset($_POST["pesquisar"])) {
-
-    $pesquisa = $_POST["pesquisa"];
-
-    $grupo = pesquisarUsuario($pesquisa);
-
-} else {
-
-    // SELECIONA TODOS OS USUÁRIOS
-    $grupo = selectAllUsuario();
-
 }
 
 ?>

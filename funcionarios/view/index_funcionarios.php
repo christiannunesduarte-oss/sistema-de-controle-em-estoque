@@ -1,7 +1,12 @@
 
+<?php
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Funcionários</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -14,7 +19,7 @@
 
         <input type="text" name="busca"
         placeholder="Pesquisar por ID ou nome"
-        value="<?php if (isset($_GET['busca'])) echo $_GET['busca']; ?>">
+        value="<?php if (isset($_GET['busca'])) echo htmlspecialchars($_GET['busca']); ?>">
 
         <input type="submit" value="Pesquisar">
 
@@ -24,7 +29,9 @@
 
     <br>
 
-    <a href="view/formCad_funcionarios.html">Cadastrar Funcionário</a>
+    <?php if (verificarPermissao("funcionarios", "cadastrar")) { ?>
+        <a href="view/formCad_funcionarios.php">Cadastrar Funcionário</a>
+    <?php } ?>
 
     <br><br>
 
@@ -47,16 +54,24 @@
                 <tr>
 
                     <td><?php echo $funcionario['idfuncionario']; ?></td>
-                    <td><?php echo $funcionario['nome']; ?></td>
-                    <td><?php echo $funcionario['celular']; ?></td>
-                    <td><?php echo $funcionario['RG']; ?></td>
-                    <td><?php echo $funcionario['email']; ?></td>
-                    <td><?php echo $funcionario['CPF']; ?></td>
+                    <td><?php echo htmlspecialchars($funcionario['nome']); ?></td>
+                    <td><?php echo htmlspecialchars($funcionario['celular']); ?></td>
+                    <td><?php echo htmlspecialchars($funcionario['RG']); ?></td>
+                    <td><?php echo htmlspecialchars($funcionario['email']); ?></td>
+                    <td><?php echo htmlspecialchars($funcionario['CPF']); ?></td>
 
                     <td>
-                        <a class="acao" href="index_funcionarios.php?editar=<?php echo $funcionario['idfuncionario']; ?>">Editar</a>
-                        |
-                        <a class="acao excluir" href="index_funcionarios.php?excluir=<?php echo $funcionario['idfuncionario']; ?>">Excluir</a>
+
+                        <?php if (verificarPermissao("funcionarios", "editar")) { ?>
+                            <a class="acao" href="index_funcionarios.php?editar=<?php echo $funcionario['idfuncionario']; ?>">Editar</a>
+                        <?php } ?>
+
+                        <?php if (verificarPermissao("funcionarios", "excluir")) { ?>
+                            <a class="acao excluir"
+                               href="index_funcionarios.php?excluir=<?php echo $funcionario['idfuncionario']; ?>"
+                               onclick="return confirm('Deseja excluir este funcionário?')">Excluir</a>
+                        <?php } ?>
+
                     </td>
 
                 </tr>

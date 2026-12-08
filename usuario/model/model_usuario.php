@@ -1,3 +1,4 @@
+
 <?php
 
 function abrirBanco() {
@@ -22,13 +23,29 @@ function inserirUsuario() {
     $email = $_POST["email"];
     $celular = $_POST["celular"];
     $login = $_POST["login"];
-    $senha = $_POST["senha"];
+    $senha = password_hash($_POST["senha"], PASSWORD_DEFAULT);
+    $idperfil = $_POST["idperfil"];
 
-    $sql = "INSERT INTO usuario (nome, CPF, matricula, email, celular, login, senha)
-    VALUES ('$nome', '$CPF', '$matricula', '$email', '$celular', '$login', '$senha')";
+    $sql = "INSERT INTO usuario
+    (nome, CPF, matricula, email, celular, login, senha, idperfil)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-    $banco->query($sql);
+    $stmt = $banco->prepare($sql);
+    $stmt->bind_param(
+        "sssssssi",
+        $nome,
+        $CPF,
+        $matricula,
+        $email,
+        $celular,
+        $login,
+        $senha,
+        $idperfil
+    );
 
+    $stmt->execute();
+
+    $stmt->close();
     $banco->close();
 }
 
@@ -44,20 +61,42 @@ function alterarUsuario() {
     $email = $_POST["email"];
     $celular = $_POST["celular"];
     $login = $_POST["login"];
-    $senha = $_POST["senha"];
+    $idperfil = $_POST["idperfil"];
 
-    $sql = "UPDATE usuario SET
-    nome='$nome',
-    CPF='$CPF',
-    matricula='$matricula',
-    email='$email',
-    celular='$celular',
-    login='$login',
-    senha='$senha'
-    WHERE idusuario='$id'";
+    if (!empty($_POST["senha"])) {
 
-    $banco->query($sql);
+        $senha = password_hash($_POST["senha"], PASSWORD_DEFAULT);
 
+        $sql = "UPDATE usuario SET
+        nome=?, CPF=?, matricula=?, email=?,
+        celular=?, login=?, senha=?, idperfil=?
+        WHERE idusuario=?";
+
+        $stmt = $banco->prepare($sql);
+        $stmt->bind_param(
+            "sssssssii",
+            $nome, $CPF, $matricula, $email,
+            $celular, $login, $senha, $idperfil, $id
+        );
+
+    } else {
+
+        $sql = "UPDATE usuario SET
+        nome=?, CPF=?, matricula=?, email=?,
+        celular=?, login=?, idperfil=?
+        WHERE idusuario=?";
+
+        $stmt = $banco->prepare($sql);
+        $stmt->bind_param(
+            "ssssssii",
+            $nome, $CPF, $matricula, $email,
+            $celular, $login, $idperfil, $id
+        );
+    }
+
+    $stmt->execute();
+
+    $stmt->close();
     $banco->close();
 }
 
@@ -66,10 +105,14 @@ function excluirUsuario($id) {
 
     $banco = abrirBanco();
 
-    $sql = "DELETE FROM usuario WHERE idusuario='$id'";
+    $stmt = $banco->prepare(
+        "DELETE FROM usuario WHERE idusuario=?"
+    );
 
-    $banco->query($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
 
+    $stmt->close();
     $banco->close();
 }
 
@@ -80,7 +123,10 @@ function selectAllUsuario() {
 
     $grupo = array();
 
-    $sql = "SELECT * FROM usuario ORDER BY nome";
+    $sql = "SELECT usuario.*, perfil.nome AS nomePerfil
+    FROM usuario
+    INNER JOIN perfil ON usuario.idperfil = perfil.idperfil
+    ORDER BY usuario.nome";
 
     $resultado = $banco->query($sql);
 
@@ -98,13 +144,21 @@ function pesquisarUsuario($pesquisa) {
 
     $banco = abrirBanco();
 
-    $sql = "SELECT * FROM usuario
-    WHERE nome LIKE '%$pesquisa%'
-    OR CPF LIKE '%$pesquisa%'
-    OR matricula LIKE '%$pesquisa%'
-    ORDER BY nome";
+    $pesquisa = "%" . $pesquisa . "%";
 
-    $resultado = $banco->query($sql);
+    $sql = "SELECT usuario.*, perfil.nome AS nomePerfil
+    FROM usuario
+    INNER JOIN perfil ON usuario.idperfil = perfil.idperfil
+    WHERE usuario.nome LIKE ?
+    OR usuario.CPF LIKE ?
+    OR usuario.matricula LIKE ?
+    ORDER BY usuario.nome";
+
+    $stmt = $banco->prepare($sql);
+    $stmt->bind_param("sss", $pesquisa, $pesquisa, $pesquisa);
+    $stmt->execute();
+
+    $resultado = $stmt->get_result();
 
     $grupo = array();
 
@@ -112,6 +166,7 @@ function pesquisarUsuario($pesquisa) {
         $grupo[] = $row;
     }
 
+    $stmt->close();
     $banco->close();
 
     return $grupo;
@@ -122,12 +177,17 @@ function selectIdUsuario($id) {
 
     $banco = abrirBanco();
 
-    $sql = "SELECT * FROM usuario WHERE idusuario='$id'";
+    $stmt = $banco->prepare(
+        "SELECT * FROM usuario WHERE idusuario=?"
+    );
 
-    $resultado = $banco->query($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
 
+    $resultado = $stmt->get_result();
     $usuario = $resultado->fetch_assoc();
 
+    $stmt->close();
     $banco->close();
 
     return $usuario;

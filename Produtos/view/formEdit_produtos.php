@@ -1,9 +1,19 @@
 
+<?php
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
+
+if (!verificarPermissao("produtos", "editar")) {
+    die("Acesso negado! Você não pode editar produtos.");
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Editar Produto</title>
-<link rel="stylesheet" href="../css/style.css"></head>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
 <body>
 
     <h1>Editar Produto</h1>
@@ -14,11 +24,11 @@
         <input type="hidden" name="idProduto" value="<?php echo $produto['idproduto']; ?>">
 
         <label>Nome:</label><br>
-        <input type="text" name="nome" value="<?php echo $produto['nome']; ?>" required>
+        <input type="text" name="nome" value="<?php echo htmlspecialchars($produto['nome']); ?>" required>
         <br><br>
 
         <label>Descricao:</label><br>
-        <input type="text" name="descricao" value="<?php echo $produto['descricao']; ?>" required>
+        <input type="text" name="descricao" value="<?php echo htmlspecialchars($produto['descricao']); ?>" required>
         <br><br>
 
         <label>Quantidade:</label><br>
@@ -38,11 +48,10 @@
         <br><br>
 
         <input type="submit" value="Salvar Alterações">
-
     </form>
 
     <br>
+    <a href="index_produtos.php">Voltar</a>
 
-<a href="index_produtos.php">Voltar</a>
 </body>
 </html>

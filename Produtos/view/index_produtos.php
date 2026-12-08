@@ -1,7 +1,12 @@
 
+<?php
+require_once(__DIR__ . "/../../sistema/verificar_permissao.php");
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Produtos</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -13,7 +18,7 @@
 
         <input type="text" name="busca"
         placeholder="Pesquisar por ID ou nome"
-        value="<?php if (isset($_GET['busca'])) echo $_GET['busca']; ?>">
+        value="<?php if (isset($_GET['busca'])) echo htmlspecialchars($_GET['busca']); ?>">
 
         <input type="submit" value="Pesquisar">
 
@@ -23,7 +28,11 @@
 
     <br>
 
-    <a href="view/formCad_produtos.html">Cadastrar Produto</a>
+    <?php if (verificarPermissao("produtos", "cadastrar")) { ?>
+
+    <a href="view/formCad_produtos.php">Cadastrar Produto</a>
+    <?php } ?>
+
     <br><br>
 
     <table>
@@ -45,17 +54,29 @@
 
                 <tr>
                     <td><?php echo $produto['idproduto']; ?></td>
-                    <td><?php echo $produto['nome']; ?></td>
-                    <td><?php echo $produto['descricao']; ?></td>
+                    <td><?php echo htmlspecialchars($produto['nome']); ?></td>
+                    <td><?php echo htmlspecialchars($produto['descricao']); ?></td>
                     <td><?php echo $produto['qtde']; ?></td>
                     <td><?php echo $produto['qtde_minima']; ?></td>
                     <td><?php echo $produto['qtde_maxima']; ?></td>
                     <td><?php echo $produto['data_cadastro']; ?></td>
 
                     <td>
-                        <a class="acao" href="index_produtos.php?editar=<?php echo $produto['idproduto']; ?>">Editar</a>
-                        |
-                        <a class="acao excluir" href="index_produtos.php?excluir=<?php echo $produto['idproduto']; ?>">Excluir</a>
+
+                        <?php if (verificarPermissao("produtos", "editar")) { ?>
+
+                            <a class="acao" href="index_produtos.php?editar=<?php echo $produto['idproduto']; ?>">Editar</a>
+
+                        <?php } ?>
+
+                        <?php if (verificarPermissao("produtos", "excluir")) { ?>
+
+                            | <a class="acao excluir"
+                            href="index_produtos.php?excluir=<?php echo $produto['idproduto']; ?>"
+                            onclick="return confirm('Deseja excluir este produto?')">Excluir</a>
+
+                        <?php } ?>
+
                     </td>
                 </tr>
 
